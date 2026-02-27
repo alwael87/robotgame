@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Robot</title>
+    <link rel="stylesheet" href="/static/css/robot.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Interactive Robot</h1>
+        </header>
+
+        <main>
+            <!-- Robot Canvas -->
+            <section class="robot-section">
+                <div id="robot-canvas" class="robot-canvas">
+                    <!-- Robot will be rendered here -->
+                </div>
+                <p id="status-text" class="status-text"></p>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <!-- Robot Creation -->
+                <div class="button-group">
+                    <h2>Create Robot</h2>
+                    <button id="btn-pink" class="btn btn-pink">🎨 Draw Pink Robot</button>
+                    <button id="btn-blue" class="btn btn-blue">🎨 Draw Blue Robot</button>
+                    <button id="btn-kitty" class="btn btn-action">� Draw Hello Kitty</button>
+                    <button id="btn-kuromi" class="btn btn-action">🖤 Draw Kuromi</button>
+                    <button id="btn-tom" class="btn btn-action">🐱 Draw Tom</button>
+                    <button id="btn-jerry" class="btn btn-action">🐭 Draw Jerry</button>
+                </div>
+
+                <!-- Movement Controls -->
+                <div class="button-group">
+                    <h2>Walk</h2>
+                    <div class="button-row">
+                        <button id="btn-left" class="btn btn-action" disabled>👈 Walk Left</button>
+                        <button id="btn-right" class="btn btn-action" disabled>� Walk Right</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <h2>Sound</h2>
+                    <div class="button-row">
+                        <button id="btn-sound" class="btn btn-action">🔊 Sound On</button>
+                    </div>
+                </div>
+
+                <!-- Flying Controls -->
+                <div class="button-group">
+                    <h2>Fly</h2>
+                    <div class="button-row">
+                        <button id="btn-up" class="btn btn-action" disabled>⬆️ Fly Up</button>
+                        <button id="btn-down" class="btn btn-action" disabled>⬇️ Fall Down</button>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="button-group">
+                    <h2>Actions</h2>
+                    <div class="button-row">
+                        <button id="btn-eat" class="btn btn-action" disabled>🍽️ Eat</button>
+                        <button id="btn-dance" class="btn btn-action" disabled>💃 Dance</button>
+                        <button id="btn-jump" class="btn btn-action" disabled>🦘 Jump</button>
+                        <button id="btn-angry" class="btn btn-action" disabled>😡 Angry</button>
+                        <button id="btn-sitting" class="btn btn-action" disabled>🪑 Sitting</button>
+                        <button id="btn-shouting" class="btn btn-action" disabled>📢 Shouting</button>
+                        <button id="btn-boxing" class="btn btn-action" disabled>🥊 Boxing</button>
+                        <button id="btn-laugh" class="btn btn-action" disabled>😂 Laugh</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <h2>Size</h2>
+                    <div class="button-row">
+                        <button id="btn-bigger" class="btn btn-action" disabled>🔎 Bigger</button>
+                        <button id="btn-smaller" class="btn btn-action" disabled>� Smaller</button>
+                    </div>
+                </div>
+
+                <!-- Reset -->
+                <div class="button-group">
+                    <button id="btn-reset" class="btn btn-reset" disabled>🔄 Reset Robot</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/robot.js"></script>
+</body>
+</html>

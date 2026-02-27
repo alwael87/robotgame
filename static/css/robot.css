@@ -1,0 +1,711 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Robot Canvas */
+.robot-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.robot-canvas {
+    width: 420px;
+    height: 520px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-text {
+    margin-top: 15px;
+    color: white;
+    font-size: 1rem;
+    height: 24px;
+    text-align: center;
+    min-height: 24px;
+}
+
+/* Robot SVG */
+.robot {
+    position: relative;
+    width: 120px;
+    height: 160px;
+}
+
+.robot.pink {
+    --robot-primary: #ff69b4;
+    --robot-secondary: #ff1493;
+    --robot-accent: #ffc0cb;
+}
+
+.robot.blue {
+    --robot-primary: #87ceeb;
+    --robot-secondary: #0066cc;
+    --robot-accent: #add8e6;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Control Panel */
+.control-panel {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.button-group {
+    margin-bottom: 25px;
+}
+
+.button-group:last-child {
+    margin-bottom: 0;
+}
+
+.button-group h2 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-pink {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-pink:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff1493, #c71585);
+}
+
+.btn-blue {
+    background: linear-gradient(135deg, #87ceeb, #0066cc);
+    color: white;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-blue:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0066cc, #004499);
+}
+
+.btn-action {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    flex: 1;
+    min-width: 120px;
+}
+
+.btn-action:hover:not(:disabled) {
+    background: linear-gradient(135deg, #764ba2, #5a3d7a);
+}
+
+.btn-reset {
+    background: #ff6b6b;
+    color: white;
+    width: 100%;
+}
+
+.btn-reset:hover:not(:disabled) {
+    background: #ee5a52;
+}
+
+/* Animations */
+@keyframes walk-left-legs {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-8px) rotate(-30deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-8px) rotate(30deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes walk-right-legs {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-8px) rotate(30deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-8px) rotate(-30deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes fly-hands {
+    0% {
+        transform: translateY(0px) rotateZ(0deg);
+    }
+    25% {
+        transform: translateY(-15px) rotateZ(-25deg);
+    }
+    50% {
+        transform: translateY(-25px) rotateZ(0deg);
+    }
+    75% {
+        transform: translateY(-15px) rotateZ(25deg);
+    }
+    100% {
+        transform: translateY(0px) rotateZ(0deg);
+    }
+}
+
+@keyframes eat-mouth {
+    0% {
+        transform: scaleY(1) translateY(0px);
+    }
+    50% {
+        transform: scaleY(1.9) translateY(2px);
+    }
+    100% {
+        transform: scaleY(1) translateY(0px);
+    }
+}
+
+@keyframes eat-arms {
+    0% {
+        transform: rotate(0deg) translateY(0px);
+    }
+    25% {
+        transform: rotate(-10deg) translateY(-2px);
+    }
+    50% {
+        transform: rotate(10deg) translateY(-3px);
+    }
+    75% {
+        transform: rotate(-10deg) translateY(-2px);
+    }
+    100% {
+        transform: rotate(0deg) translateY(0px);
+    }
+}
+
+@keyframes dance-body {
+    0% {
+        transform: rotate(0deg) translateX(0px);
+    }
+    25% {
+        transform: rotate(-5deg) translateX(-5px);
+    }
+    50% {
+        transform: rotate(5deg) translateX(5px);
+    }
+    75% {
+        transform: rotate(-5deg) translateX(-5px);
+    }
+    100% {
+        transform: rotate(0deg) translateX(0px);
+    }
+}
+
+@keyframes dance-legs {
+    0% {
+        transform: rotate(0deg) scaleY(1);
+    }
+    25% {
+        transform: rotate(15deg) scaleY(0.9);
+    }
+    50% {
+        transform: rotate(0deg) scaleY(1);
+    }
+    75% {
+        transform: rotate(-15deg) scaleY(0.9);
+    }
+    100% {
+        transform: rotate(0deg) scaleY(1);
+    }
+}
+
+@keyframes jump-motion {
+    0% {
+        transform: translateY(0px);
+    }
+    20% {
+        transform: translateY(-22px);
+    }
+    40% {
+        transform: translateY(0px);
+    }
+    60% {
+        transform: translateY(-14px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes angry-shake {
+    0% {
+        transform: translateX(0px) rotate(0deg);
+    }
+    20% {
+        transform: translateX(-4px) rotate(-3deg);
+    }
+    40% {
+        transform: translateX(4px) rotate(3deg);
+    }
+    60% {
+        transform: translateX(-4px) rotate(-3deg);
+    }
+    80% {
+        transform: translateX(4px) rotate(3deg);
+    }
+    100% {
+        transform: translateX(0px) rotate(0deg);
+    }
+}
+
+@keyframes sitting-legs {
+    0% {
+        transform: translateY(0px) scaleY(1);
+    }
+    100% {
+        transform: translateY(-12px) scaleY(0.62);
+    }
+}
+
+@keyframes shouting-pulse {
+    0% {
+        transform: scale(1) translateX(0px);
+    }
+    25% {
+        transform: scale(1.05) translateX(-2px);
+    }
+    50% {
+        transform: scale(1.08) translateX(2px);
+    }
+    75% {
+        transform: scale(1.05) translateX(-2px);
+    }
+    100% {
+        transform: scale(1) translateX(0px);
+    }
+}
+
+@keyframes shouting-mouth {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.35);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shouting-arms {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-10deg) translateY(-4px);
+    }
+    50% {
+        transform: rotate(10deg) translateY(-6px);
+    }
+    75% {
+        transform: rotate(-10deg) translateY(-4px);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes food-float {
+    0% {
+        opacity: 1;
+        transform: translate(0px, 0px) scale(1);
+    }
+    70% {
+        opacity: 1;
+        transform: translate(-26px, -40px) scale(0.95);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-38px, -55px) scale(0.6);
+    }
+}
+
+@keyframes shout-burst {
+    0% {
+        opacity: 0;
+        transform: translate(0px, 0px) scale(0.7);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(16px, -8px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(32px, -16px) scale(1.35);
+    }
+}
+
+@keyframes boxing-left {
+    0% {
+        transform: rotate(0deg) translateX(0px);
+    }
+    20% {
+        transform: rotate(-10deg) translateX(-1px);
+    }
+    45% {
+        transform: rotate(18deg) translateX(9px);
+    }
+    65% {
+        transform: rotate(-6deg) translateX(-2px);
+    }
+    100% {
+        transform: rotate(0deg) translateX(0px);
+    }
+}
+
+@keyframes boxing-right {
+    0% {
+        transform: rotate(0deg) translateX(0px);
+    }
+    20% {
+        transform: rotate(10deg) translateX(1px);
+    }
+    45% {
+        transform: rotate(-18deg) translateX(-9px);
+    }
+    65% {
+        transform: rotate(6deg) translateX(2px);
+    }
+    100% {
+        transform: rotate(0deg) translateX(0px);
+    }
+}
+
+@keyframes boxing-bob {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-3px) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-2px) rotate(1deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes laugh-mouth {
+    0% {
+        transform: scaleY(0.9);
+    }
+    50% {
+        transform: scaleY(1.35);
+    }
+    100% {
+        transform: scaleY(0.9);
+    }
+}
+
+@keyframes laugh-body {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-2px) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-2px) rotate(2deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Animation Classes */
+.robot.walk .legs {
+    animation: walk-left-legs 0.6s infinite;
+    transform-origin: 50% 50%;
+}
+
+.robot.walk-right .legs {
+    animation: walk-right-legs 0.6s infinite;
+    transform-origin: 50% 50%;
+}
+
+.robot.fly .arms {
+    animation: none;
+    transform-origin: 50% 50%;
+}
+
+.robot.eat .mouth {
+    animation: eat-mouth 0.35s ease-in-out infinite;
+    transform-origin: 55px 38px;
+}
+
+.robot.eat .arms {
+    animation: eat-arms 0.45s ease-in-out infinite;
+    transform-origin: 55px 60px;
+}
+
+.robot.dance {
+    animation: dance-body 0.8s infinite;
+}
+
+.robot.dance .legs {
+    animation: dance-legs 0.8s infinite;
+    transform-origin: 50% 50%;
+}
+
+.robot.jump {
+    animation: jump-motion 0.9s ease-in-out 2;
+}
+
+.robot.angry {
+    animation: angry-shake 0.4s linear 6;
+}
+
+.robot.sitting .legs {
+    animation: sitting-legs 0.35s ease forwards;
+    transform-origin: 50% 100%;
+}
+
+.robot.shouting {
+    animation: shouting-pulse 0.45s ease-in-out 6;
+}
+
+.robot.shouting .mouth {
+    animation: shouting-mouth 0.25s ease-in-out infinite;
+    transform-origin: 55px 38px;
+}
+
+.robot.shouting .arms {
+    animation: shouting-arms 0.35s ease-in-out infinite;
+    transform-origin: 55px 60px;
+}
+
+.robot.boxing {
+    animation: boxing-bob 0.55s ease-in-out infinite;
+}
+
+.robot.boxing .arm-left {
+    animation: boxing-left 0.45s ease-in-out infinite;
+    transform-origin: 40px 66px;
+}
+
+.robot.boxing .arm-right {
+    animation: boxing-right 0.45s ease-in-out infinite;
+    transform-origin: 70px 66px;
+}
+
+.robot.boxing .glove {
+    opacity: 1;
+    fill: #e53935;
+    stroke: #b71c1c;
+    stroke-width: 1.5;
+}
+
+.robot.boxing .glove-left {
+    animation: boxing-left 0.45s ease-in-out infinite;
+    transform-origin: 32px 66px;
+}
+
+.robot.boxing .glove-right {
+    animation: boxing-right 0.45s ease-in-out infinite;
+    transform-origin: 78px 66px;
+}
+
+.robot.laugh {
+    animation: laugh-body 0.35s ease-in-out infinite;
+}
+
+.robot.laugh .mouth {
+    animation: laugh-mouth 0.25s ease-in-out infinite;
+    transform-origin: 55px 38px;
+}
+
+.robot.laugh .teeth {
+    display: block;
+}
+
+.action-effect {
+    position: absolute;
+    left: 58%;
+    top: 56%;
+    pointer-events: none;
+    z-index: 3;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.action-effect.food {
+    animation: food-float 0.9s ease-out forwards;
+}
+
+.action-effect.shout {
+    color: #ff3b3b;
+    text-shadow: 0 2px 8px rgba(255, 59, 59, 0.45);
+    animation: shout-burst 0.7s ease-out forwards;
+}
+
+.chair-effect {
+    position: absolute;
+    width: 95px;
+    height: 36px;
+    left: 50%;
+    top: 66%;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #8a5a3b, #6f452f);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.22);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.chair-effect::before {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 48px;
+    left: 12px;
+    bottom: 24px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #9a6745, #7d5136);
+}
+
+.teeth {
+    display: none;
+}
+
+.glove {
+    opacity: 0;
+    fill: #8c8c8c;
+    stroke: #555;
+    stroke-width: 1;
+    transition: opacity 0.15s ease;
+}
+
+/* Position Transform */
+.robot {
+    transition: transform 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .control-panel {
+        padding: 20px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
