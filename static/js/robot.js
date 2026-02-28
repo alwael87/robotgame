@@ -20,6 +20,12 @@ const btnKitty = document.getElementById('btn-kitty');
 const btnKuromi = document.getElementById('btn-kuromi');
 const btnTom = document.getElementById('btn-tom');
 const btnJerry = document.getElementById('btn-jerry');
+const btnSpider = document.getElementById('btn-spider');
+const btnHulk = document.getElementById('btn-hulk');
+const btnBat = document.getElementById('btn-bat');
+const btnUnicorn = document.getElementById('btn-unicorn');
+const btnPrincess = document.getElementById('btn-princess');
+const btnMermaid = document.getElementById('btn-mermaid');
 const btnLeft = document.getElementById('btn-left');
 const btnRight = document.getElementById('btn-right');
 const btnUp = document.getElementById('btn-up');
@@ -1075,6 +1081,911 @@ function createJerrySVG() {
     return svg;
 }
 
+function createSpiderHeroSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot spider-hero');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    head.setAttribute('cx', '55');
+    head.setAttribute('cy', '30');
+    head.setAttribute('rx', '22');
+    head.setAttribute('ry', '20');
+    head.setAttribute('fill', '#cf1f2e');
+    head.setAttribute('stroke', '#102a54');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '49');
+    leftEye.setAttribute('cy', '29');
+    leftEye.setAttribute('rx', '4.3');
+    leftEye.setAttribute('ry', '3');
+    leftEye.setAttribute('fill', '#fff');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '61');
+    rightEye.setAttribute('cy', '29');
+    rightEye.setAttribute('rx', '4.3');
+    rightEye.setAttribute('ry', '3');
+    rightEye.setAttribute('fill', '#fff');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 50 39 Q 55 41 60 39');
+    mouth.dataset.baseMouth = 'M 50 39 Q 55 41 60 39';
+    mouth.dataset.openMouth = 'M 49 38 Q 55 48 61 38';
+    mouth.setAttribute('stroke', '#0f1933');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '39');
+    body.setAttribute('y', '56');
+    body.setAttribute('width', '32');
+    body.setAttribute('height', '40');
+    body.setAttribute('rx', '7');
+    body.setAttribute('fill', '#1f4d9f');
+    body.setAttribute('stroke', '#0f2a54');
+    body.setAttribute('stroke-width', '2');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '20');
+    leftArm.setAttribute('y', '62');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '10');
+    leftArm.setAttribute('rx', '5');
+    leftArm.setAttribute('fill', '#cf1f2e');
+    leftArm.setAttribute('stroke', '#0f2a54');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '70');
+    rightArm.setAttribute('y', '62');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '10');
+    rightArm.setAttribute('rx', '5');
+    rightArm.setAttribute('fill', '#cf1f2e');
+    rightArm.setAttribute('stroke', '#0f2a54');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '22');
+    leftGlove.setAttribute('cy', '67');
+    leftGlove.setAttribute('r', '4.8');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '88');
+    rightGlove.setAttribute('cy', '67');
+    rightGlove.setAttribute('r', '4.8');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '46');
+    leftLeg.setAttribute('y', '100');
+    leftLeg.setAttribute('width', '8');
+    leftLeg.setAttribute('height', '36');
+    leftLeg.setAttribute('rx', '4');
+    leftLeg.setAttribute('fill', '#1f4d9f');
+    leftLeg.setAttribute('stroke', '#0f2a54');
+    leftLeg.setAttribute('stroke-width', '2');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '100');
+    rightLeg.setAttribute('width', '8');
+    rightLeg.setAttribute('height', '36');
+    rightLeg.setAttribute('rx', '4');
+    rightLeg.setAttribute('fill', '#1f4d9f');
+    rightLeg.setAttribute('stroke', '#0f2a54');
+    rightLeg.setAttribute('stroke-width', '2');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
+function createGreenGiantSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot green-giant');
+
+    const hair = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hair.setAttribute('d', 'M 35 24 Q 55 4 75 24 L 75 29 Q 55 20 35 29 Z');
+    hair.setAttribute('fill', '#1e1e1e');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    head.setAttribute('x', '35');
+    head.setAttribute('y', '20');
+    head.setAttribute('width', '40');
+    head.setAttribute('height', '24');
+    head.setAttribute('rx', '5');
+    head.setAttribute('fill', '#53b54a');
+    head.setAttribute('stroke', '#246e26');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '48');
+    leftEye.setAttribute('cy', '31');
+    leftEye.setAttribute('r', '2.6');
+    leftEye.setAttribute('fill', '#000');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '62');
+    rightEye.setAttribute('cy', '31');
+    rightEye.setAttribute('r', '2.6');
+    rightEye.setAttribute('fill', '#000');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 49 38 Q 55 42 61 38');
+    mouth.dataset.baseMouth = 'M 49 38 Q 55 42 61 38';
+    mouth.dataset.openMouth = 'M 48 37 Q 55 49 62 37';
+    mouth.setAttribute('stroke', '#1c351a');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '36');
+    body.setAttribute('y', '52');
+    body.setAttribute('width', '38');
+    body.setAttribute('height', '44');
+    body.setAttribute('rx', '7');
+    body.setAttribute('fill', '#48a941');
+    body.setAttribute('stroke', '#246e26');
+    body.setAttribute('stroke-width', '2');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '17');
+    leftArm.setAttribute('y', '60');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '12');
+    leftArm.setAttribute('rx', '6');
+    leftArm.setAttribute('fill', '#53b54a');
+    leftArm.setAttribute('stroke', '#246e26');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '73');
+    rightArm.setAttribute('y', '60');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '12');
+    rightArm.setAttribute('rx', '6');
+    rightArm.setAttribute('fill', '#53b54a');
+    rightArm.setAttribute('stroke', '#246e26');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '20');
+    leftGlove.setAttribute('cy', '66');
+    leftGlove.setAttribute('r', '5.5');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '90');
+    rightGlove.setAttribute('cy', '66');
+    rightGlove.setAttribute('r', '5.5');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '44');
+    leftLeg.setAttribute('y', '98');
+    leftLeg.setAttribute('width', '10');
+    leftLeg.setAttribute('height', '40');
+    leftLeg.setAttribute('rx', '4');
+    leftLeg.setAttribute('fill', '#4b2d74');
+    leftLeg.setAttribute('stroke', '#2b1a45');
+    leftLeg.setAttribute('stroke-width', '2');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '98');
+    rightLeg.setAttribute('width', '10');
+    rightLeg.setAttribute('height', '40');
+    rightLeg.setAttribute('rx', '4');
+    rightLeg.setAttribute('fill', '#4b2d74');
+    rightLeg.setAttribute('stroke', '#2b1a45');
+    rightLeg.setAttribute('stroke-width', '2');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(hair);
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
+function createDarkKnightSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot dark-knight');
+
+    const leftEar = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    leftEar.setAttribute('points', '42,20 46,5 51,20');
+    leftEar.setAttribute('fill', '#1d2430');
+
+    const rightEar = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    rightEar.setAttribute('points', '59,20 64,5 68,20');
+    rightEar.setAttribute('fill', '#1d2430');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    head.setAttribute('cx', '55');
+    head.setAttribute('cy', '30');
+    head.setAttribute('rx', '21');
+    head.setAttribute('ry', '18');
+    head.setAttribute('fill', '#2a3242');
+    head.setAttribute('stroke', '#121821');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '49');
+    leftEye.setAttribute('cy', '29');
+    leftEye.setAttribute('rx', '3.8');
+    leftEye.setAttribute('ry', '2.2');
+    leftEye.setAttribute('fill', '#ffd54f');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '61');
+    rightEye.setAttribute('cy', '29');
+    rightEye.setAttribute('rx', '3.8');
+    rightEye.setAttribute('ry', '2.2');
+    rightEye.setAttribute('fill', '#ffd54f');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 50 39 Q 55 41 60 39');
+    mouth.dataset.baseMouth = 'M 50 39 Q 55 41 60 39';
+    mouth.dataset.openMouth = 'M 49 38 Q 55 48 61 38';
+    mouth.setAttribute('stroke', '#d9d9d9');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '39');
+    body.setAttribute('y', '56');
+    body.setAttribute('width', '32');
+    body.setAttribute('height', '40');
+    body.setAttribute('rx', '7');
+    body.setAttribute('fill', '#232c3b');
+    body.setAttribute('stroke', '#121821');
+    body.setAttribute('stroke-width', '2');
+
+    const emblem = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    emblem.setAttribute('d', 'M 47 73 L 50 70 L 53 73 L 55 70 L 57 73 L 60 70 L 63 73 L 55 78 Z');
+    emblem.setAttribute('fill', '#ffd54f');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '20');
+    leftArm.setAttribute('y', '62');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '10');
+    leftArm.setAttribute('rx', '5');
+    leftArm.setAttribute('fill', '#2a3242');
+    leftArm.setAttribute('stroke', '#121821');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '70');
+    rightArm.setAttribute('y', '62');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '10');
+    rightArm.setAttribute('rx', '5');
+    rightArm.setAttribute('fill', '#2a3242');
+    rightArm.setAttribute('stroke', '#121821');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '22');
+    leftGlove.setAttribute('cy', '67');
+    leftGlove.setAttribute('r', '4.8');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '88');
+    rightGlove.setAttribute('cy', '67');
+    rightGlove.setAttribute('r', '4.8');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '46');
+    leftLeg.setAttribute('y', '100');
+    leftLeg.setAttribute('width', '8');
+    leftLeg.setAttribute('height', '36');
+    leftLeg.setAttribute('rx', '4');
+    leftLeg.setAttribute('fill', '#2a3242');
+    leftLeg.setAttribute('stroke', '#121821');
+    leftLeg.setAttribute('stroke-width', '2');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '100');
+    rightLeg.setAttribute('width', '8');
+    rightLeg.setAttribute('height', '36');
+    rightLeg.setAttribute('rx', '4');
+    rightLeg.setAttribute('fill', '#2a3242');
+    rightLeg.setAttribute('stroke', '#121821');
+    rightLeg.setAttribute('stroke-width', '2');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(leftEar);
+    svg.appendChild(rightEar);
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(emblem);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
+function createUnicornSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot unicorn');
+
+    const horn = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    horn.setAttribute('points', '55,4 61,19 49,19');
+    horn.setAttribute('fill', '#f5d547');
+    horn.setAttribute('stroke', '#b8961f');
+    horn.setAttribute('stroke-width', '1.5');
+
+    const mane = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mane.setAttribute('d', 'M 34 34 Q 30 20 42 14 Q 52 20 46 36 Z');
+    mane.setAttribute('fill', '#ff7cc8');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    head.setAttribute('cx', '55');
+    head.setAttribute('cy', '30');
+    head.setAttribute('rx', '22');
+    head.setAttribute('ry', '20');
+    head.setAttribute('fill', '#ffffff');
+    head.setAttribute('stroke', '#8a8a8a');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '49');
+    leftEye.setAttribute('cy', '28');
+    leftEye.setAttribute('r', '2.7');
+    leftEye.setAttribute('fill', '#000');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '61');
+    rightEye.setAttribute('cy', '28');
+    rightEye.setAttribute('r', '2.7');
+    rightEye.setAttribute('fill', '#000');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 50 39 Q 55 42 60 39');
+    mouth.dataset.baseMouth = 'M 50 39 Q 55 42 60 39';
+    mouth.dataset.openMouth = 'M 49 38 Q 55 49 61 38';
+    mouth.setAttribute('stroke', '#555');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '39');
+    body.setAttribute('y', '56');
+    body.setAttribute('width', '32');
+    body.setAttribute('height', '40');
+    body.setAttribute('rx', '8');
+    body.setAttribute('fill', '#fff');
+    body.setAttribute('stroke', '#8a8a8a');
+    body.setAttribute('stroke-width', '2');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '20');
+    leftArm.setAttribute('y', '62');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '10');
+    leftArm.setAttribute('rx', '5');
+    leftArm.setAttribute('fill', '#fff');
+    leftArm.setAttribute('stroke', '#8a8a8a');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '70');
+    rightArm.setAttribute('y', '62');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '10');
+    rightArm.setAttribute('rx', '5');
+    rightArm.setAttribute('fill', '#fff');
+    rightArm.setAttribute('stroke', '#8a8a8a');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '22');
+    leftGlove.setAttribute('cy', '67');
+    leftGlove.setAttribute('r', '4.8');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '88');
+    rightGlove.setAttribute('cy', '67');
+    rightGlove.setAttribute('r', '4.8');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '46');
+    leftLeg.setAttribute('y', '100');
+    leftLeg.setAttribute('width', '8');
+    leftLeg.setAttribute('height', '36');
+    leftLeg.setAttribute('rx', '4');
+    leftLeg.setAttribute('fill', '#fff');
+    leftLeg.setAttribute('stroke', '#8a8a8a');
+    leftLeg.setAttribute('stroke-width', '2');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '100');
+    rightLeg.setAttribute('width', '8');
+    rightLeg.setAttribute('height', '36');
+    rightLeg.setAttribute('rx', '4');
+    rightLeg.setAttribute('fill', '#fff');
+    rightLeg.setAttribute('stroke', '#8a8a8a');
+    rightLeg.setAttribute('stroke-width', '2');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(horn);
+    svg.appendChild(mane);
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
+function createLongHairPrincessSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot long-hair-princess');
+
+    const crown = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    crown.setAttribute('points', '45,14 50,8 55,14 60,8 65,14 65,20 45,20');
+    crown.setAttribute('fill', '#f5d547');
+    crown.setAttribute('stroke', '#b8961f');
+    crown.setAttribute('stroke-width', '1.2');
+
+    const hair = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hair.setAttribute('d', 'M 34 24 Q 55 6 76 24 L 72 62 Q 55 70 38 62 Z');
+    hair.setAttribute('fill', '#f1c13d');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    head.setAttribute('cx', '55');
+    head.setAttribute('cy', '30');
+    head.setAttribute('rx', '20');
+    head.setAttribute('ry', '17');
+    head.setAttribute('fill', '#f6d2b8');
+    head.setAttribute('stroke', '#b47f5f');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '49');
+    leftEye.setAttribute('cy', '29');
+    leftEye.setAttribute('r', '2.4');
+    leftEye.setAttribute('fill', '#000');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '61');
+    rightEye.setAttribute('cy', '29');
+    rightEye.setAttribute('r', '2.4');
+    rightEye.setAttribute('fill', '#000');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 50 39 Q 55 42 60 39');
+    mouth.dataset.baseMouth = 'M 50 39 Q 55 42 60 39';
+    mouth.dataset.openMouth = 'M 49 38 Q 55 49 61 38';
+    mouth.setAttribute('stroke', '#7a4b5a');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '39');
+    body.setAttribute('y', '56');
+    body.setAttribute('width', '32');
+    body.setAttribute('height', '40');
+    body.setAttribute('rx', '8');
+    body.setAttribute('fill', '#b67be1');
+    body.setAttribute('stroke', '#73459d');
+    body.setAttribute('stroke-width', '2');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '20');
+    leftArm.setAttribute('y', '62');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '10');
+    leftArm.setAttribute('rx', '5');
+    leftArm.setAttribute('fill', '#f6d2b8');
+    leftArm.setAttribute('stroke', '#b47f5f');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '70');
+    rightArm.setAttribute('y', '62');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '10');
+    rightArm.setAttribute('rx', '5');
+    rightArm.setAttribute('fill', '#f6d2b8');
+    rightArm.setAttribute('stroke', '#b47f5f');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '22');
+    leftGlove.setAttribute('cy', '67');
+    leftGlove.setAttribute('r', '4.8');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '88');
+    rightGlove.setAttribute('cy', '67');
+    rightGlove.setAttribute('r', '4.8');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '46');
+    leftLeg.setAttribute('y', '100');
+    leftLeg.setAttribute('width', '8');
+    leftLeg.setAttribute('height', '36');
+    leftLeg.setAttribute('rx', '4');
+    leftLeg.setAttribute('fill', '#b67be1');
+    leftLeg.setAttribute('stroke', '#73459d');
+    leftLeg.setAttribute('stroke-width', '2');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '100');
+    rightLeg.setAttribute('width', '8');
+    rightLeg.setAttribute('height', '36');
+    rightLeg.setAttribute('rx', '4');
+    rightLeg.setAttribute('fill', '#b67be1');
+    rightLeg.setAttribute('stroke', '#73459d');
+    rightLeg.setAttribute('stroke-width', '2');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(crown);
+    svg.appendChild(hair);
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
+function createMermaidPrincessSVG() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 110 160');
+    svg.setAttribute('class', 'robot mermaid-princess');
+
+    const hair = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hair.setAttribute('d', 'M 34 26 Q 42 8 56 12 Q 69 9 76 24 L 72 48 Q 56 56 38 48 Z');
+    hair.setAttribute('fill', '#e74a4a');
+
+    const head = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    head.setAttribute('cx', '55');
+    head.setAttribute('cy', '30');
+    head.setAttribute('rx', '20');
+    head.setAttribute('ry', '17');
+    head.setAttribute('fill', '#f6d2b8');
+    head.setAttribute('stroke', '#b47f5f');
+    head.setAttribute('stroke-width', '2');
+
+    const leftEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftEye.setAttribute('class', 'eye');
+    leftEye.setAttribute('cx', '49');
+    leftEye.setAttribute('cy', '29');
+    leftEye.setAttribute('r', '2.4');
+    leftEye.setAttribute('fill', '#000');
+
+    const rightEye = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightEye.setAttribute('class', 'eye');
+    rightEye.setAttribute('cx', '61');
+    rightEye.setAttribute('cy', '29');
+    rightEye.setAttribute('r', '2.4');
+    rightEye.setAttribute('fill', '#000');
+
+    const mouth = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    mouth.setAttribute('class', 'mouth');
+    mouth.setAttribute('d', 'M 50 39 Q 55 42 60 39');
+    mouth.dataset.baseMouth = 'M 50 39 Q 55 42 60 39';
+    mouth.dataset.openMouth = 'M 49 38 Q 55 49 61 38';
+    mouth.setAttribute('stroke', '#7a4b5a');
+    mouth.setAttribute('stroke-width', '2');
+    mouth.setAttribute('fill', 'none');
+    mouth.setAttribute('stroke-linecap', 'round');
+
+    const teeth = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    teeth.setAttribute('class', 'teeth');
+    teeth.setAttribute('x', '51');
+    teeth.setAttribute('y', '40');
+    teeth.setAttribute('width', '8');
+    teeth.setAttribute('height', '4');
+    teeth.setAttribute('rx', '1.2');
+    teeth.setAttribute('fill', '#ffffff');
+    teeth.setAttribute('stroke', '#222');
+    teeth.setAttribute('stroke-width', '0.8');
+
+    const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    body.setAttribute('x', '39');
+    body.setAttribute('y', '56');
+    body.setAttribute('width', '32');
+    body.setAttribute('height', '32');
+    body.setAttribute('rx', '8');
+    body.setAttribute('fill', '#5cbfba');
+    body.setAttribute('stroke', '#2c7c78');
+    body.setAttribute('stroke-width', '2');
+
+    const tailTop = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tailTop.setAttribute('d', 'M 43 88 Q 55 100 67 88 L 63 120 Q 55 132 47 120 Z');
+    tailTop.setAttribute('fill', '#4eb3ad');
+    tailTop.setAttribute('stroke', '#2c7c78');
+    tailTop.setAttribute('stroke-width', '2');
+
+    const tailFinLeft = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tailFinLeft.setAttribute('d', 'M 46 120 Q 38 136 50 142 Q 53 132 54 122 Z');
+    tailFinLeft.setAttribute('fill', '#7ad7d1');
+
+    const tailFinRight = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    tailFinRight.setAttribute('d', 'M 64 120 Q 72 136 60 142 Q 57 132 56 122 Z');
+    tailFinRight.setAttribute('fill', '#7ad7d1');
+
+    const leftArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftArm.setAttribute('class', 'arm-left');
+    leftArm.setAttribute('x', '20');
+    leftArm.setAttribute('y', '62');
+    leftArm.setAttribute('width', '20');
+    leftArm.setAttribute('height', '10');
+    leftArm.setAttribute('rx', '5');
+    leftArm.setAttribute('fill', '#f6d2b8');
+    leftArm.setAttribute('stroke', '#b47f5f');
+    leftArm.setAttribute('stroke-width', '2');
+
+    const rightArm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightArm.setAttribute('class', 'arm-right');
+    rightArm.setAttribute('x', '70');
+    rightArm.setAttribute('y', '62');
+    rightArm.setAttribute('width', '20');
+    rightArm.setAttribute('height', '10');
+    rightArm.setAttribute('rx', '5');
+    rightArm.setAttribute('fill', '#f6d2b8');
+    rightArm.setAttribute('stroke', '#b47f5f');
+    rightArm.setAttribute('stroke-width', '2');
+
+    const arms = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    arms.setAttribute('class', 'arms');
+    arms.appendChild(leftArm);
+    arms.appendChild(rightArm);
+
+    const leftGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    leftGlove.setAttribute('class', 'glove glove-left');
+    leftGlove.setAttribute('cx', '22');
+    leftGlove.setAttribute('cy', '67');
+    leftGlove.setAttribute('r', '4.8');
+    leftGlove.setAttribute('fill', '#8c8c8c');
+
+    const rightGlove = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    rightGlove.setAttribute('class', 'glove glove-right');
+    rightGlove.setAttribute('cx', '88');
+    rightGlove.setAttribute('cy', '67');
+    rightGlove.setAttribute('r', '4.8');
+    rightGlove.setAttribute('fill', '#8c8c8c');
+
+    const leftLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    leftLeg.setAttribute('x', '50');
+    leftLeg.setAttribute('y', '108');
+    leftLeg.setAttribute('width', '4');
+    leftLeg.setAttribute('height', '26');
+    leftLeg.setAttribute('rx', '2');
+    leftLeg.setAttribute('fill', '#4eb3ad');
+    leftLeg.setAttribute('stroke', '#2c7c78');
+    leftLeg.setAttribute('stroke-width', '1.5');
+
+    const rightLeg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rightLeg.setAttribute('x', '56');
+    rightLeg.setAttribute('y', '108');
+    rightLeg.setAttribute('width', '4');
+    rightLeg.setAttribute('height', '26');
+    rightLeg.setAttribute('rx', '2');
+    rightLeg.setAttribute('fill', '#4eb3ad');
+    rightLeg.setAttribute('stroke', '#2c7c78');
+    rightLeg.setAttribute('stroke-width', '1.5');
+
+    const legs = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    legs.setAttribute('class', 'legs');
+    legs.appendChild(leftLeg);
+    legs.appendChild(rightLeg);
+
+    svg.appendChild(hair);
+    svg.appendChild(head);
+    svg.appendChild(leftEye);
+    svg.appendChild(rightEye);
+    svg.appendChild(mouth);
+    svg.appendChild(teeth);
+    svg.appendChild(body);
+    svg.appendChild(tailTop);
+    svg.appendChild(tailFinLeft);
+    svg.appendChild(tailFinRight);
+    svg.appendChild(arms);
+    svg.appendChild(leftGlove);
+    svg.appendChild(rightGlove);
+    svg.appendChild(legs);
+
+    return svg;
+}
+
 function drawHelloKitty() {
     playActionSound('create');
     canvas.innerHTML = '';
@@ -1157,6 +2068,126 @@ function drawJerry() {
 
     enableActionButtons();
     updateStatus('Jerry created!');
+}
+
+function drawSpiderHero() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const spiderHeroSVG = createSpiderHeroSVG();
+    canvas.appendChild(spiderHeroSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'spider-hero';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Spider hero created!');
+}
+
+function drawGreenGiant() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const greenGiantSVG = createGreenGiantSVG();
+    canvas.appendChild(greenGiantSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'green-giant';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Green giant created!');
+}
+
+function drawDarkKnight() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const darkKnightSVG = createDarkKnightSVG();
+    canvas.appendChild(darkKnightSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'dark-knight';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Dark knight created!');
+}
+
+function drawUnicorn() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const unicornSVG = createUnicornSVG();
+    canvas.appendChild(unicornSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'unicorn';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Unicorn created!');
+}
+
+function drawLongHairPrincess() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const princessSVG = createLongHairPrincessSVG();
+    canvas.appendChild(princessSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'long-hair-princess';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Long-hair princess created!');
+}
+
+function drawMermaidPrincess() {
+    playActionSound('create');
+    canvas.innerHTML = '';
+    const mermaidSVG = createMermaidPrincessSVG();
+    canvas.appendChild(mermaidSVG);
+
+    robotState.exists = true;
+    robotState.color = null;
+    robotState.character = 'mermaid-princess';
+    robotState.x = 0;
+    robotState.y = 0;
+    robotState.scale = 1;
+    robotState.currentAnimation = null;
+    robotState.sittingOffsetY = 0;
+
+    applyRobotScale();
+    enableActionButtons();
+    updateStatus('Mermaid princess created!');
 }
 
 // Draw robot
@@ -1597,6 +2628,12 @@ btnKitty.addEventListener('click', drawHelloKitty);
 btnKuromi.addEventListener('click', drawKuromi);
 btnTom.addEventListener('click', drawTom);
 btnJerry.addEventListener('click', drawJerry);
+btnSpider.addEventListener('click', drawSpiderHero);
+btnHulk.addEventListener('click', drawGreenGiant);
+btnBat.addEventListener('click', drawDarkKnight);
+btnUnicorn.addEventListener('click', drawUnicorn);
+btnPrincess.addEventListener('click', drawLongHairPrincess);
+btnMermaid.addEventListener('click', drawMermaidPrincess);
 
 btnLeft.addEventListener('click', walkLeft);
 btnRight.addEventListener('click', walkRight);
